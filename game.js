@@ -179,7 +179,7 @@ const say = (t, time = 2.4, red = false) => { banner = { t, time, red }; };
 /* ───── розмови ───── */
 let talk = null;
 function startTalk(lines, then) { talk = { lines, i: 0, then }; go("talk"); }
-function nextTalk() { if (S.t < .25) return; Sound.play("ui"); S.t = 0; if (++talk.i >= talk.lines.length) { const f = talk.then; talk = null; f(); } }
+function nextTalk() { if (!talk || S.t < .25) return; Sound.play("ui"); S.t = 0; if (++talk.i >= talk.lines.length) { const f = talk.then; talk = null; f(); } }
 function startGame() {
   reset(); Sound.music("day");
   startTalk([
